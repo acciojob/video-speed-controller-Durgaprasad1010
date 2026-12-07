@@ -4,7 +4,7 @@ const speed = document.querySelector('.speed');
 const speedBar = document.querySelector('.speed-bar');
 
 video.removeAttribute('controls');
-video.src = 'https://www.w3schools.com/html/mov_bbb.mp4';
+video.src = 'http://clips.vorwaerts-gmbh.de/VfE_html5.mp4';
 
 const controls = document.createElement('div');
 controls.className = 'player__controls';
@@ -51,21 +51,16 @@ forwardBtn.textContent = '25s »';
 controls.append(progress, toggle, volumeInput, speedInput, rewindBtn, forwardBtn);
 wrapper.appendChild(controls);
 
-function updateButton() {
-  toggle.textContent = video.paused ? '►' : '❚ ❚';
-}
-
 function togglePlay() {
   if (video.paused) {
-    toggle.textContent = '❚ ❚';
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {});
-    }
+    video.play();
   } else {
     video.pause();
-    toggle.textContent = '►';
   }
+}
+
+function updateButton() {
+  toggle.textContent = video.paused ? '►' : '❚ ❚';
 }
 
 function skip() {
