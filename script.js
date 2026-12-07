@@ -4,7 +4,7 @@ const speed = document.querySelector('.speed');
 const speedBar = document.querySelector('.speed-bar');
 
 video.removeAttribute('controls');
-video.src = 'http://clips.vorwaerts-gmbh.de/VfE_html5.mp4';
+video.src = 'https://www.w3schools.com/html/mov_bbb.mp4';
 
 const controls = document.createElement('div');
 controls.className = 'player__controls';
