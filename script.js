@@ -80,6 +80,7 @@ function handleRangeUpdate() {
 
 function handleProgress() {
   const percent = (video.currentTime / video.duration) * 100 || 0;
+  progressFilled.style.width = `${percent}%`;
   progressFilled.style.flexBasis = `${percent}%`;
 }
 
@@ -104,6 +105,9 @@ video.addEventListener('click', togglePlay);
 video.addEventListener('play', updateButton);
 video.addEventListener('pause', updateButton);
 video.addEventListener('timeupdate', handleProgress);
+
+video.addEventListener('loadedmetadata', handleProgress);
+video.addEventListener('seeked', handleProgress);
 
 toggle.addEventListener('click', togglePlay);
 rewindBtn.addEventListener('click', skip);
