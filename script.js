@@ -51,16 +51,21 @@ forwardBtn.textContent = '25s »';
 controls.append(progress, toggle, volumeInput, speedInput, rewindBtn, forwardBtn);
 wrapper.appendChild(controls);
 
-function togglePlay() {
-  if (video.paused) {
-    video.play();
-  } else {
-    video.pause();
-  }
-}
-
 function updateButton() {
   toggle.textContent = video.paused ? '►' : '❚ ❚';
+}
+
+function togglePlay() {
+  if (video.paused) {
+    toggle.textContent = '❚ ❚';
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {});
+    }
+  } else {
+    video.pause();
+    toggle.textContent = '►';
+  }
 }
 
 function skip() {
